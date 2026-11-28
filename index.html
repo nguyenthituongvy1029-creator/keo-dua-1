@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153a2d">
+  <meta name="description" content="Câu chuyện về lịch sử kẹo dừa Bến Tre, nữ doanh nhân Phạm Thị Tỏ và hành trình bảo vệ thương hiệu Việt.">
+  <title>Kẹo dừa Bến Tre — Di sản & Bản lĩnh Việt</title>
+
+  <!-- Google Fonts: tiêu đề hiện đại, nội dung dễ đọc -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       1. NỀN TẢNG & BIẾN GIAO DIỆN
+    ========================== */
+    :root {
+      --forest: #153a2d;
+      --forest-dark: #0c281e;
+      --leaf: #2f6548;
+      --leaf-light: #edf3eb;
+      --cream: #faf8f1;
+      --paper: #fffefa;
+      --gold: #c69a50;
+      --gold-light: #e4c98c;
+      --coconut: #61452f;
+      --ink: #26332c;
+      --muted: #647169;
+      --line: rgba(21, 58, 45, .13);
+      --shadow: 0 18px 50px rgba(25, 45, 34, .11);
+      --serif: "Times New Roman", Times, serif;
+      --display: "Playfair Display", Georgia, serif;
+      --sans: "Be Vietnam Pro", Arial, sans-serif;
+      --radius: 22px;
+      --max-width: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 44px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section--cream { background: var(--cream); }
+    .section--green { color: white; background: var(--forest); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--leaf);
+      font: 700 12px/1.4 var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section--green .eyebrow { color: var(--gold-light); }
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--forest);
+      font-family: var(--display);
+      line-height: 1.2;
+    }
+    .section--green h2, .section--green h3 { color: white; }
+    h2 { font-size: clamp(2rem, 4vw, 3.15rem); }
+    h3 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+    p { margin: 0 0 1.1em; }
+    .section-intro { max-width: 760px; margin: 16px 0 0; color: var(--muted); }
+    .section--green .section-intro { color: rgba(255,255,255,.77); }
+    .gold-text { color: var(--gold-light); }
+    .small-note { color: var(--muted); font-size: .88rem; }
+    .source-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid rgba(47,101,72,.19);
+      border-radius: 999px;
+      color: var(--leaf);
+      background: #f0f5ef;
+      font: 600 11px/1.5 var(--sans);
+      text-decoration: none;
+      transition: .2s ease;
+    }
+    .source-badge:hover { color: white; background: var(--leaf); transform: translateY(-2px); }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font: 700 13px/1.4 var(--sans);
+      text-decoration: none;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn--gold { color: var(--forest-dark); background: var(--gold-light); }
+    .btn--gold:hover { background: white; transform: translateY(-2px); }
+    .btn--outline { border-color: rgba(255,255,255,.6); color: white; background: transparent; }
+    .btn--outline:hover { color: var(--forest); background: white; }
+    .btn--green { color: white; background: var(--forest); }
+    .btn--green:hover { background: var(--leaf); transform: translateY(-2px); }
+
+    /* =========================
+       2. HEADER & ĐIỀU HƯỚNG
+    ========================== */
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      color: white;
+      background: rgba(15, 47, 35, .97);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 225px;
+      color: white;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 45px;
+      height: 45px;
+      place-items: center;
+      border: 1px solid rgba(228,201,140,.55);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 24px;
+    }
+    .brand-copy { display: grid; line-height: 1.25; }
+    .brand-copy strong {
+      font: 800 11px/1.45 var(--sans);
+      letter-spacing: .055em;
+    }
+    .brand-copy span {
+      color: var(--gold-light);
+      font: 500 9px/1.4 var(--sans);
+      letter-spacing: .12em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(10px, 1.4vw, 20px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.88);
+      font: 600 10px/1.4 var(--sans);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* =========================
+       3. HERO / BANNER TRƯỢT
+    ========================== */
+    .hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background: var(--forest-dark);
+      isolation: isolate;
+    }
+    .hero-slides, .hero-slide { position: absolute; inset: 0; }
+    .hero-slide {
+      opacity: 0;
+      background-position: center;
+      background-size: cover;
+      transition: opacity 1s ease;
+    }
+    .hero-slide.is-active { opacity: 1; }
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,29,21,.88) 0%, rgba(7,29,21,.66) 48%, rgba(7,29,21,.23) 100%),
+        linear-gradient(0deg, rgba(7,29,21,.44), transparent 50%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 820px; padding: 92px 0 110px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero h1 {
+      max-width: 850px;
+      margin-bottom: 20px;
+      color: white;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      letter-spacing: -.035em;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-lead { max-width: 700px; margin-bottom: 28px; color: rgba(255,255,255,.86); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-caption {
+      position: absolute;
+      right: max(22px, calc((100vw - var(--max-width)) / 2));
+      bottom: 22px;
+      z-index: 3;
+      max-width: 330px;
+      color: rgba(255,255,255,.78);
+      font: 500 10px/1.5 var(--sans);
+      text-align: right;
+    }
+    .hero-controls {
+      position: absolute;
+      z-index: 4;
+      bottom: 25px;
+      left: max(22px, calc((100vw - var(--max-width)) / 2));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 1px solid white;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .hero-dot.is-active { width: 27px; border-radius: 10px; background: var(--gold-light); }
+
+    /* Họa tiết gợn nước trang trí */
+    .wave-divider { height: 50px; margin-top: -1px; background: var(--cream); }
+    .wave-divider svg { display: block; width: 100%; height: 100%; }
+
+    /* =========================
+       4. GIỚI THIỆU
+    ========================== */
+    .intro-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 58px; align-items: center; }
+    .intro-art {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border-radius: 48% 48% 18px 18px;
+      background: var(--forest);
+      box-shadow: var(--shadow);
+    }
+    .intro-art img { width: 100%; height: 430px; object-fit: cover; }
+    .intro-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,38,27,.56), transparent 60%); }
+    .art-label {
+      position: absolute;
+      z-index: 1;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      font: 600 12px/1.5 var(--sans);
+    }
+    .intro-copy p { color: #48554c; }
+    .intro-quote {
+      margin: 25px 0 0;
+      padding: 17px 20px;
+      border-left: 3px solid var(--gold);
+      color: var(--forest);
+      background: var(--leaf-light);
+      font-size: 1.12rem;
+      font-style: italic;
+    }
+
+    /* =========================
+       5. LỊCH SỬ & THẺ THÔNG TIN
+    ========================== */
+    .history-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 38px; }
+    .story-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 8px 26px rgba(25,45,34,.05);
+    }
+    .story-card img { width: 100%; height: 260px; object-fit: cover; }
+    .story-body { padding: 25px 27px 28px; }
+    .story-year {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--leaf);
+      font: 800 11px/1.4 var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .story-body h3 { margin-bottom: 12px; }
+    .story-body p { margin-bottom: 0; color: #59645d; }
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 35px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--line);
+    }
+    .fact { padding: 20px; background: #fff; }
+    .fact strong { display: block; margin-bottom: 5px; color: var(--forest); font: 800 20px var(--display); }
+    .fact span { color: var(--muted); font-size: .9rem; }
+
+    /* =========================
+       6. CHÂN DUNG BÀ HAI TỎ
+    ========================== */
+    .profile-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 55px; align-items: center; }
+    .portrait-frame {
+      position: relative;
+      padding: 14px;
+      border: 1px solid rgba(228,201,140,.55);
+      border-radius: 190px 190px 18px 18px;
+      background: rgba(255,255,255,.06);
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 480px;
+      border-radius: 180px 180px 12px 12px;
+      object-fit: cover;
+      filter: saturate(.82);
+    }
+    .portrait-caption {
+      margin: 12px 4px 0;
+      color: rgba(255,255,255,.65);
+      font: 500 10px/1.5 var(--sans);
+      text-align: center;
+    }
+    .profile-copy p { color: rgba(255,255,255,.8); }
+    .profile-copy h2 { color: white; }
+    .innovation-list { display: grid; gap: 13px; margin: 25px 0; }
+    .innovation {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+    }
+    .innovation-icon { color: var(--gold-light); font-size: 21px; }
+    .innovation strong { display: block; margin-bottom: 3px; color: white; font: 700 13px var(--sans); }
+    .innovation span { color: rgba(255,255,255,.72); font-size: .92rem; }
+
+    /* =========================
+       7. TIMELINE VỤ KIỆN
+    ========================== */
+    .timeline { position: relative; max-width: 850px; margin: 42px auto 0; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      bottom: 15px;
+      left: 17px;
+      width: 2px;
+      background: linear-gradient(var(--gold), rgba(198,154,80,.12));
+    }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 35px 130px 1fr; gap: 16px; padding: 0 0 30px; }
+    .timeline-marker {
+      position: relative;
+      z-index: 1;
+      width: 13px;
+      height: 13px;
+      margin: 8px 0 0 12px;
+      border: 3px solid var(--cream);
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-date { color: var(--leaf); font: 800 12px/1.5 var(--sans); letter-spacing: .04em; }
+    .timeline-content { padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+    .timeline-content h3 { margin-bottom: 7px; font-size: 1.22rem; }
+    .timeline-content p { margin: 0; color: #59645d; }
+    .timeline-callout {
+      margin: 15px 0 0 51px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      color: var(--forest);
+      background: #f0f5ef;
+      font-size: .98rem;
+    }
+
+    /* =========================
+       8. QUY TRÌNH 5 BƯỚC
+    ========================== */
+    .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 38px; }
+    .process-card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+    }
+    .process-card img { width: 100%; height: 145px; object-fit: cover; }
+    .process-body { padding: 16px 15px 19px; }
+    .process-number { display: block; margin-bottom: 7px; color: var(--gold-light); font: 800 10px var(--sans); letter-spacing: .12em; }
+    .process-body h3 { min-height: 42px; margin-bottom: 8px; font: 700 14px/1.45 var(--sans); }
+    .process-body p { margin: 0; color: rgba(255,255,255,.71); font-size: .87rem; line-height: 1.6; }
+    .heritage-note {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      margin-top: 30px;
+      padding: 23px;
+      border: 1px solid rgba(228,201,140,.35);
+      border-radius: 16px;
+      background: rgba(0,0,0,.1);
+    }
+    .heritage-note .leaf-icon { color: var(--gold-light); font-size: 29px; }
+    .heritage-note p { margin: 0; color: rgba(255,255,255,.82); }
+
+    /* =========================
+       9. THƯ VIỆN TƯ LIỆU & NGUỒN
+    ========================== */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 35px; }
+    .gallery-item {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--forest);
+    }
+    .gallery-item img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; transition: transform .5s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(8,28,20,.82)); }
+    .gallery-item figcaption {
+      position: absolute;
+      z-index: 1;
+      right: 13px;
+      bottom: 13px;
+      left: 13px;
+      color: white;
+      font: 600 11px/1.5 var(--sans);
+    }
+    .gallery-disclaimer { margin: 13px 0 0; color: var(--muted); font-size: .85rem; }
+    .sources-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; margin-top: 55px; }
+    .source-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .source-list li a {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--forest);
+      background: white;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+    .source-list li a:hover { border-color: var(--gold); transform: translateX(3px); }
+    .source-list li a::before { content: "↗"; color: var(--gold); font: 700 15px var(--sans); }
+    .source-list small { display: block; color: var(--muted); font-size: .78rem; }
+
+    /* =========================
+       10. LIÊN HỆ & FOOTER
+    ========================== */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .contact-card h3 { margin-bottom: 7px; }
+    .contact-card p { margin: 0; color: var(--muted); }
+    .contact-card a { color: var(--leaf); font-weight: 700; text-decoration: none; }
+    .site-footer { padding: 52px 0 25px; color: rgba(255,255,255,.76); background: #0b241a; }
+    .footer-main { display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; padding-bottom: 35px; }
+    .footer-title { margin-bottom: 13px; color: var(--gold-light); font: 700 11px/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+    .editor-credit {
+      max-width: 760px;
+      margin: 0 0 16px;
+      color: white;
+      font: 700 clamp(1.15rem, 2.4vw, 1.7rem)/1.45 var(--display);
+    }
+    .footer-copy { max-width: 680px; margin: 0; color: rgba(255,255,255,.64); font-size: .92rem; }
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a { color: rgba(255,255,255,.78); font-size: .92rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      color: rgba(255,255,255,.53);
+      font: 500 10px/1.6 var(--sans);
+    }
+    .back-top {
+      position: fixed;
+      z-index: 10;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--gold-light);
+      box-shadow: 0 5px 18px rgba(0,0,0,.2);
+      text-decoration: none;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: .25s ease;
+    }
+    .back-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Hiệu ứng xuất hiện nhẹ khi cuộn */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* =========================
+       11. RESPONSIVE
+    ========================== */
+    @media (max-width: 980px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 9px; }
+      .brand { min-width: 190px; }
+      .intro-grid, .profile-grid { gap: 35px; }
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 75px; }
+      .container { width: min(100% - 34px, var(--max-width)); }
+      .section { padding: 68px 0; }
+      .nav-wrap { min-height: 70px; }
+      .menu-toggle { display: grid; place-items: center; font-size: 21px; }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 12px 22px 20px;
+        border-top: 1px solid rgba(255,255,255,.12);
+        background: var(--forest-dark);
+      }
+      .nav-links.is-open { display: grid; }
+      .nav-links a { display: block; padding: 10px 0; font-size: 12px; }
+      .hero { min-height: 650px; }
+      .hero-content { padding: 75px 0 105px; }
+      .hero-caption { display: none; }
+      .intro-grid, .profile-grid, .sources-layout { grid-template-columns: 1fr; }
+      .intro-art { min-height: 320px; }
+      .intro-art img { height: 350px; }
+      .profile-grid { gap: 30px; }
+      .portrait-frame { max-width: 440px; margin-inline: auto; }
+      .portrait-frame img { height: 420px; }
+      .history-grid { grid-template-columns: 1fr; }
+      .fact-strip { grid-template-columns: 1fr; }
+      .fact { padding: 15px 18px; }
+      .timeline-item { grid-template-columns: 35px 95px 1fr; gap: 10px; }
+      .timeline-callout { margin-left: 0; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .sources-layout { gap: 30px; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .footer-main { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      .brand-copy strong { font-size: 9px; }
+      .brand-copy span { font-size: 8px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .hero { min-height: 700px; }
+      .hero h1 { font-size: clamp(2.25rem, 12vw, 3.2rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 300px; }
+      .hero-controls { bottom: 18px; }
+      .story-card img { height: 215px; }
+      .timeline-item { grid-template-columns: 30px 1fr; gap: 8px; }
+      .timeline-date { grid-column: 2; }
+      .timeline-content { grid-column: 2; }
+      .timeline::before { left: 14px; }
+      .timeline-marker { grid-row: 1 / span 2; margin-left: 9px; }
+      .process-grid { gap: 10px; }
+      .process-card img { height: 115px; }
+      .process-body { padding: 13px 11px 15px; }
+      .process-body h3 { font-size: 12px; }
+      .gallery-grid { gap: 9px; }
+      .gallery-item, .gallery-item img { min-height: 170px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================= HEADER ========================== -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#trang-chu" aria-label="Kẹo dừa Bến Tre - về trang chủ">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-copy">
+          <strong>KẸO DỪA BẾN TRE</strong>
+          <span>DI SẢN &amp; BẢN LĨNH VIỆT</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="main-nav">
+          <li><a href="#trang-chu">Trang chủ</a></li>
+          <li><a href="#nguon-goc">Nguồn gốc Kẹo Dừa</a></li>
+          <li><a href="#ba-hai-to">Bà Hai Tỏ</a></li>
+          <li><a href="#vu-kien">Vụ kiện 1999</a></li>
+          <li><a href="#quy-trinh">Quy trình &amp; Di sản</a></li>
+          <li><a href="#tu-lieu">Tư liệu &amp; Nguồn</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================= HERO / SLIDER ========================== -->
+    <section class="hero" id="trang-chu" aria-label="Giới thiệu di sản kẹo dừa Bến Tre">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image:url('image/hinh-nen-3.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('image/hinh-nen-chinh-1.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('image/hinh-nen-chinh-2.jpg')"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Câu chuyện từ xứ dừa Nam Bộ</p>
+          <h1>KẸO DỪA BẾN TRE:<br><span>TỪ MÓN QUÀ QUÊ</span> ĐẾN THƯƠNG HIỆU VƯƠN TẦM THẾ GIỚI</h1>
+          <p class="hero-lead">Câu chuyện về bản sắc ẩm thực miền sông nước và hành trình của nữ doanh nhân Phạm Thị Tỏ — người kiên cường bảo vệ thương hiệu kẹo dừa Việt.</p>
+          <div class="hero-actions">
+            <a class="btn btn--gold" href="#nguon-goc">Khám phá lịch sử <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--outline" href="#vu-kien">Xem hành trình thắng kiện 1999 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls" aria-label="Chọn ảnh nền">
+        <button class="hero-dot is-active" type="button" aria-label="Ảnh 1"></button>
+        <button class="hero-dot" type="button" aria-label="Ảnh 2"></button>
+        <button class="hero-dot" type="button" aria-label="Ảnh 3"></button>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path fill="#faf8f1" d="M0,32 C180,70 360,8 540,34 C740,64 900,74 1080,38 C1230,8 1350,20 1440,42 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ========================= GIỚI THIỆU ========================== -->
+    <section class="section section--cream" id="gioi-thieu">
+      <div class="container intro-grid">
+        <figure class="intro-art reveal">
+          <img src="image/xu-dua.jpg">
+          <figcaption class="art-label">Xứ dừa Bến Tre — nơi hương vị quê nhà gắn với ký ức và sinh kế của nhiều thế hệ.</figcaption>
+        </figure>
+        <div class="intro-copy reveal">
+          <p class="eyebrow">Hương vị của một vùng đất</p>
+          <h2>Một viên kẹo nhỏ,<br>một câu chuyện lớn</h2>
+          <p>Nhắc đến Bến Tre, người ta nhớ đến những vườn dừa xanh ngút ngàn và vị ngọt béo của kẹo dừa — món quà quê đã trở thành một dấu ấn ẩm thực của miền Tây Nam Bộ.</p>
+          <p>Đằng sau viên kẹo là lịch sử nghề truyền thống và câu chuyện về bà Phạm Thị Tỏ (Bà Hai Tỏ), người gắn với thương hiệu kẹo dừa Thanh Long và hành trình bảo vệ quyền sở hữu thương hiệu ở nước ngoài.</p>
+          <blockquote class="intro-quote">“Từ nguyên liệu thân thuộc của quê hương, người Bến Tre đã làm nên một thức quà mang theo bản sắc của cả vùng đất.”</blockquote>
+          <div class="source-badges">
+            <a class="source-badge" href="https://saigoneer.com/vn/snack-attack/17727-men-theo-h%C3%A0ng-d%E1%BB%ABa,-%C3%B4n-l%E1%BA%A1i-s%E1%BB%B1-t%C3%ADch-k%E1%BA%B9o-d%E1%BB%ABa-t%E1%BB%AB-b%E1%BA%BFn-tre-qua-l%E1%BB%9Di-b%C3%A0-t%C3%B4i-k%E1%BB%83" target="_blank" rel="noopener noreferrer">Nguồn: Saigoneer ↗</a>
+            <a class="source-badge" href="https://baophapluat.vn/chuyen-keo-dua-ben-tre-thang-kien-tai-trung-quoc-post49943.html" target="_blank" rel="noopener noreferrer">Nguồn: Báo Pháp Luật Việt Nam ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= NGUỒN GỐC & LỊCH SỬ ========================== -->
+    <section class="section" id="nguon-goc">
+      <div class="container">
+        <p class="eyebrow">Từ Mỏ Cày lan tỏa khắp xứ dừa</p>
+        <h2>Nguồn gốc &amp; lịch sử kẹo dừa Bến Tre</h2>
+        <p class="section-intro">Những mốc dưới đây tóm lược các câu chuyện lịch sử được dẫn lại trong nguồn tham khảo. Tư liệu ảnh trên trang mang tính minh họa, không thay thế ảnh lưu trữ gốc.</p>
+
+        <div class="history-grid">
+          <article class="story-card reveal">
+            <img src="image/keo-mo-cay.jpg">
+            <div class="story-body">
+              <span class="story-year">Khoảng thập niên 1930</span>
+              <h3>Khởi nguồn từ “kẹo Mỏ Cày”</h3>
+              <p>Nghề làm kẹo dừa được kể là bắt đầu ở vùng Mỏ Cày. Từ nguồn dừa dồi dào của xứ cù lao, người dân kết hợp nước cốt dừa với đường và mạch nha, sên thủ công rồi đổ khuôn, cắt thành từng viên nhỏ.</p>
+              <div class="source-badges">
+                <a class="source-badge" href="https://vi.wikipedia.org/wiki/K%E1%BA%B9o_d%E1%BB%ABa" target="_blank" rel="noopener noreferrer">Nguồn: Wikipedia ↗</a>
+                <a class="source-badge" href="https://saigoneer.com/vn/snack-attack/17727-men-theo-h%C3%A0ng-d%E1%BB%ABa,-%C3%B4n-l%E1%BA%A1i-s%E1%BB%B1-t%C3%ADch-k%E1%BA%B9o-d%E1%BB%ABa-t%E1%BB%AB-b%E1%BA%BFn-tre-qua-l%E1%BB%9Di-b%C3%A0-t%C3%B4i-k%E1%BB%83" target="_blank" rel="noopener noreferrer">Nguồn: Saigoneer ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <img src="image/lang-nghe-1.jpg">
+            <div class="story-body">
+              <span class="story-year">Thập niên 1960–1970</span>
+              <h3>Làng nghề hình thành, nghề lan rộng</h3>
+              <p>Nghề làm kẹo dần phát triển từ Mỏ Cày đến những địa phương khác của Bến Tre. Các công đoạn sơ chế dừa, sên kẹo và gói kẹo tạo nên sinh kế địa phương, đồng thời lưu giữ kinh nghiệm thủ công qua nhiều thế hệ.</p>
+              <div class="source-badges">
+                <a class="source-badge" href="https://saigoneer.com/vn/snack-attack/17727-men-theo-h%C3%A0ng-d%E1%BB%ABa,-%C3%B4n-l%E1%BA%A1i-s%E1%BB%B1-t%C3%ADch-k%E1%BA%B9o-d%E1%BB%ABa-t%E1%BB%AB-b%E1%BA%BFn-tre-qua-l%E1%BB%9Di-b%C3%A0-t%C3%B4i-k%E1%BB%83" target="_blank" rel="noopener noreferrer">Đọc tư liệu Saigoneer ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fact-strip reveal" aria-label="Thông tin khái quát">
+          <div class="fact"><strong>Mỏ Cày</strong><span>Địa danh gắn với câu chuyện khởi nguồn của kẹo dừa.</span></div>
+          <div class="fact"><strong>Dừa · đường · mạch nha</strong><span>Những nguyên liệu quen thuộc tạo nên hương vị đặc trưng.</span></div>
+          <div class="fact"><strong>Nghề thủ công</strong><span>Kinh nghiệm chế biến được truyền nối qua các thế hệ.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= BÀ HAI TỎ ========================== -->
+    <section class="section section--green" id="ba-hai-to">
+      <div class="container profile-grid">
+        <figure class="portrait-frame reveal">
+          <img src="image/chan-dung-2.jpg"
+           alt="Chân dung bà Phạm Thị Tỏ – Bà Hai Tỏ">
+          <figcaption class="portrait-caption">Chân dung bà Phạm Thị Tỏ – Bà Hai Tỏ </figcaption>
+        </figure>
+        <div class="profile-copy reveal">
+          <p class="eyebrow">Người phụ nữ phía sau thương hiệu</p>
+          <h2>Phạm Thị Tỏ<br><span class="gold-text">Bà Hai Tỏ</span></h2>
+          <p>Theo các bài viết được dẫn, bà Phạm Thị Tỏ khởi nghiệp với cơ sở kẹo dừa Thanh Long vào năm 1970. Từ quy mô gia đình, bà kiên trì cải tiến cách làm và xây dựng thương hiệu gắn với sản phẩm kẹo dừa Bến Tre.</p>
+          <p>Câu chuyện của bà được nhớ đến không chỉ bởi hoạt động sản xuất, mà còn bởi sự bền bỉ trong hành trình bảo vệ nhãn hiệu khi sản phẩm bước ra thị trường quốc tế.</p>
+
+          <div class="innovation-list">
+            <div class="innovation">
+              <span class="innovation-icon" aria-hidden="true">✦</span>
+              <div><strong>Cải tiến công thức phối trộn</strong><span>Cân đối nước cốt dừa, đường và mạch nha để giữ độ béo, dẻo và vị ngọt hài hòa.</span></div>
+            </div>
+            <div class="innovation">
+              <span class="innovation-icon" aria-hidden="true">✦</span>
+              <div><strong>Lớp bánh tráng bọc lót</strong><span>Lớp bọc ăn được giúp viên kẹo hạn chế dính vào giấy gói và thuận tiện hơn khi bảo quản, vận chuyển.</span></div>
+            </div>
+            <div class="innovation">
+              <span class="innovation-icon" aria-hidden="true">✦</span>
+              <div><strong>Xây dựng thương hiệu Thanh Long</strong><span>Đưa một cơ sở sản xuất gia đình trở thành tên tuổi gắn với kẹo dừa Bến Tre.</span></div>
+            </div>
+          </div>
+
+          <div class="source-badges">
+            <a class="source-badge" href="https://htv.vn/doanhnhansaigon/cuoc-dua-cua-hai-ba-deo-kieng-297767.html" target="_blank" rel="noopener noreferrer">Nguồn: Doanh Nhân Sài Gòn / HTV ↗</a>
+            <a class="source-badge" href="https://tuoitre.vn/nld/kinh-te/coi-chung-mat-thuong-hieu-20111112101259219.htm" target="_blank" rel="noopener noreferrer">Nguồn: Báo Tuổi Trẻ ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= TIMELINE VỤ KIỆN ========================== -->
+    <section class="section section--cream" id="vu-kien">
+      <div class="container">
+        <p class="eyebrow">Dấu ấn bảo vệ thương hiệu Việt</p>
+        <h2>“Trận chiến” bản quyền 1998–1999</h2>
+        <p class="section-intro">Theo bài viết của Báo Pháp Luật Việt Nam, tranh chấp nhãn hiệu đưa bà Hai Tỏ vào một hành trình pháp lý đặc biệt — từ nguy cơ mất quyền sử dụng thương hiệu đến kết quả có ý nghĩa với doanh nghiệp.</p>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Năm 1998</span>
+            <div class="timeline-content">
+              <h3>Phát sinh tranh chấp nhãn hiệu</h3>
+              <p>Các tư liệu báo chí kể về việc một doanh nghiệp tại Trung Quốc đăng ký nhãn hiệu liên quan đến kẹo dừa Thanh Long, làm phát sinh nguy cơ hàng hóa xuất khẩu bị cản trở.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Năm 1999</span>
+            <div class="timeline-content">
+              <h3>Bà Hai Tỏ theo đuổi khiếu nại</h3>
+              <p>Bà trực tiếp tham gia hành trình khiếu nại, tập hợp tài liệu về quá trình kinh doanh và sử dụng nhãn hiệu để bảo vệ quyền lợi của cơ sở sản xuất.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Tháng 8/1999</span>
+            <div class="timeline-content">
+              <h3>Kết quả có lợi cho thương hiệu Thanh Long</h3>
+              <p>Theo nguồn báo chí được dẫn, cơ quan chức năng Trung Quốc hủy bỏ đăng ký bị tranh chấp. Đây là câu chuyện tiêu biểu về tầm quan trọng của việc đăng ký và bảo vệ tài sản trí tuệ khi kinh doanh xuyên biên giới.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="timeline-callout reveal">
+          <strong>Bài học di sản:</strong> thương hiệu là tài sản cần được xác lập, lưu trữ chứng cứ và bảo vệ từ sớm — nhất là khi sản phẩm bước vào thị trường quốc tế.
+        </div>
+        <div class="source-badges">
+          <a class="source-badge" href="https://baophapluat.vn/chuyen-keo-dua-ben-tre-thang-kien-tai-trung-quoc-post49943.html" target="_blank" rel="noopener noreferrer">Nguồn: Báo Pháp Luật Việt Nam ↗</a>
+          <a class="source-badge" href="https://tuoitre.vn/nld/kinh-te/coi-chung-mat-thuong-hieu-20111112101259219.htm" target="_blank" rel="noopener noreferrer">Nguồn: Báo Tuổi Trẻ ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= QUY TRÌNH & DI SẢN ========================== -->
+    <section class="section section--green" id="quy-trinh">
+      <div class="container">
+        <p class="eyebrow">Năm công đoạn, một hương vị thân quen</p>
+        <h2>Quy trình chế biến &amp; di sản</h2>
+        <p class="section-intro">Tùy cơ sở sản xuất, nguyên liệu và thiết bị có thể khác nhau. Năm bước dưới đây khái quát cách làm kẹo dừa truyền thống thường được giới thiệu.</p>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <img src="image/nguyen-lieu.jpg" alt="Nguyên liệu thực phẩm được chuẩn bị, hình minh họa bước chọn nguyên liệu">
+            <div class="process-body"><span class="process-number">BƯỚC 01</span><h3>Chọn nguyên liệu</h3><p>Chọn dừa phù hợp, đường sạch và mạch nha thơm để tạo nền vị cho mẻ kẹo.</p></div>
+          </article>
+          <article class="process-card reveal">
+            <img src="image/nao-ep-dua.jpg" alt="Không gian bếp và dụng cụ chế biến thực phẩm, hình minh họa">
+            <div class="process-body"><span class="process-number">BƯỚC 02</span><h3>Nạo &amp; ép cốt dừa</h3><p>Cơm dừa được nạo, ép lấy phần nước cốt để phối trộn.</p></div>
+          </article>
+          <article class="process-card reveal">
+            <img src="image/sen-keo.jpg" alt="Đang chế biến món ăn trong bếp, hình minh họa công đoạn sên kẹo">
+            <div class="process-body"><span class="process-number">BƯỚC 03</span><h3>Sên kẹo</h3><p>Nước cốt dừa, đường và mạch nha được đảo đều, canh lửa đến khi dẻo quánh.</p></div>
+          </article>
+          <article class="process-card reveal">
+            <img src="image/do-cat.jpg" alt="Những viên bánh kẹo nhỏ, hình minh họa bước cắt kẹo">
+            <div class="process-body"><span class="process-number">BƯỚC 04</span><h3>Đổ khuôn &amp; cắt viên</h3><p>Kẹo được dàn phẳng, để nguội vừa đủ rồi cắt thành viên đều nhau.</p></div>
+          </article>
+          <article class="process-card reveal">
+            <img src="image/goi-keo.jpg" alt="Kẹo được trình bày thành từng phần, hình minh họa công đoạn gói kẹo">
+            <div class="process-body"><span class="process-number">BƯỚC 05</span><h3>Gói kẹo</h3><p>Từng viên được bọc lót và gói lại để bảo quản, thuận tiện khi thưởng thức.</p></div>
+          </article>
+        </div>
+
+        <div class="heritage-note reveal">
+          <span class="leaf-icon" aria-hidden="true">🌿</span>
+          <p><strong>Di sản sống:</strong> nghề làm kẹo dừa kết nối nguyên liệu địa phương, kỹ năng thủ công và ký ức cộng đồng. Khi sử dụng thông tin về danh hiệu di sản văn hóa phi vật thể, nên bổ sung quyết định công nhận hoặc nguồn cơ quan nhà nước tương ứng để người đọc có thể kiểm chứng.</p>
+        </div>
+        <div class="source-badges">
+          <a class="source-badge" href="https://dacsanbentre71.com/tin-tuc/tin-tuc-khac/quy-trinh-lam-keo-dua-ben-tre.html" target="_blank" rel="noopener noreferrer">Nguồn: Đặc sản Bến Tre 71 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= THƯ VIỆN & NGUỒN THAM KHẢO ========================== -->
+    <section class="section section--cream" id="tu-lieu">
+      <div class="container">
+        <p class="eyebrow">Tư liệu hình ảnh &amp; đường dẫn kiểm chứng</p>
+        <h2>Thư viện tư liệu &amp; nguồn tham khảo</h2>
+        <p class="section-intro">Lưu ý: Các hình ảnh bên dưới một phần mang tính chất minh họa. </p>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal">
+            <img src="image/dua.jpg" alt="Lá xanh trong vườn nhiệt đới ">
+            <figcaption>Không gian xanh xứ dừa </figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="image/song-nuoc.jpg" alt="Cảnh sông nước miền Tây Nam Bộ">
+            <figcaption>Sông nước Nam Bộ </figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="image/vien-keo-dua.jpg" alt="Kẹo và bánh ngọt">
+            <figcaption>Kẹo thủ công </figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="image/chan-dung-2.jpg" alt="Nữ doanh nhân trong môi trường làm việc, ảnh minh họa">
+            <figcaption>Chân dung doanh nhân - bà Phạm Thị Tỏ</figcaption>
+          </figure>
+        </div>
+        <div class="sources-layout">
+          <div class="reveal">
+            <p class="eyebrow">Đọc thêm</p>
+            <h3>Danh mục nguồn tham khảo</h3>
+            <p class="small-note"> Lưu ý:Các đường dẫn được cung cấp để người đọc đối chiếu nội dung. Một số liên kết có thể thay đổi theo thời gian.</p>
+          </div>
+          <ol class="source-list reveal">
+            <li><a href="https://baophapluat.vn/chuyen-keo-dua-ben-tre-thang-kien-tai-trung-quoc-post49943.html" target="_blank" rel="noopener noreferrer"><span>Báo Pháp Luật Việt Nam <small>Chuyện kẹo dừa Bến Tre thắng kiện tại Trung Quốc</small></span></a></li>
+            <li><a href="https://tuoitre.vn/nld/kinh-te/coi-chung-mat-thuong-hieu-20111112101259219.htm" target="_blank" rel="noopener noreferrer"><span>Báo Tuổi Trẻ <small>Coi chừng mất thương hiệu!</small></span></a></li>
+            <li><a href="https://htv.vn/doanhnhansaigon/cuoc-dua-cua-hai-ba-deo-kieng-297767.html" target="_blank" rel="noopener noreferrer"><span>Doanh Nhân Sài Gòn / HTV <small>Cuộc đua của “hai bà đeo kiếng”</small></span></a></li>
+            <li><a href="https://saigoneer.com/vn/snack-attack/17727-men-theo-h%C3%A0ng-d%E1%BB%ABa,-%C3%B4n-l%E1%BA%A1i-s%E1%BB%B1-t%C3%ADch-k%E1%BA%B9o-d%E1%BB%ABa-t%E1%BB%AB-b%E1%BA%BFn-tre-qua-l%E1%BB%9Di-b%C3%A0-t%C3%B4i-k%E1%BB%83" target="_blank" rel="noopener noreferrer"><span>Saigoneer <small>Men theo hàng dừa, ôn lại sự tích kẹo dừa Bến Tre</small></span></a></li>
+            <li><a href="https://vi.wikipedia.org/wiki/K%E1%BA%B9o_d%E1%BB%ABa" target="_blank" rel="noopener noreferrer"><span>Wikipedia tiếng Việt <small>Kẹo dừa</small></span></a></li>
+            <li><a href="https://dacsanbentre71.com/tin-tuc/tin-tuc-khac/quy-trinh-lam-keo-dua-ben-tre.html" target="_blank" rel="noopener noreferrer"><span>Đặc sản Bến Tre 71 <small>Quy trình làm kẹo dừa Bến Tre</small></span></a></li>
+            <li><a href="https://binhminhphuongnam.com/" target="_blank" rel="noopener noreferrer"><span>Bình Minh Phương Nam Travel <small>Trang thông tin du lịch; kiểm tra bài viết cụ thể khi trích dẫn</small></span></a></li>
+            <li><a href="https://dacsanhuongviet.vn/" target="_blank" rel="noopener noreferrer"><span>Đặc sản Hương Việt <small>Trang thông tin đặc sản; kiểm tra bài viết cụ thể khi trích dẫn</small></span></a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= LIÊN HỆ ========================== -->
+    <section class="section" id="lien-he">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Cùng gìn giữ câu chuyện quê hương</p>
+            <h3>Đóng góp tư liệu &amp; hiệu đính nội dung</h3>
+            <p>Nếu có ảnh tư liệu hoặc thông tin cần bổ sung, vui lòng liên hệ hộp thư biên tập.</p>
+          </div>
+          <a class="btn btn--green" href="tuongvynguyenthi1029@gmail.com">✉ Gửi email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================= FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <p class="footer-title">Biên soạn &amp; chủ quản trang web</p>
+          <p class="editor-credit">Nguyễn Thị Tường Vy – Học sinh Lớp 12A5<br>(Niên khóa 2026 – 2027)</p>
+          <p class="footer-copy">Trang thông tin di sản điện tử phục vụ mục đích nghiên cứu học tập, lưu trữ văn hóa và tôn vinh doanh nhân Việt Nam. Nội dung được tổng hợp từ các nguồn tham khảo đã liệt kê; vui lòng đối chiếu nguồn gốc trước khi trích dẫn hoặc sử dụng lại.</p>
+        </div>
+        <div>
+          <p class="footer-title">Liên kết nhanh</p>
+          <div class="footer-links">
+            <a href="#trang-chu">↑ Về đầu trang</a>
+            <a href="#nguon-goc">Nguồn gốc kẹo dừa</a>
+            <a href="#vu-kien">Hành trình vụ kiện 1999</a>
+            <a href="#tu-lieu">Danh mục nguồn tham khảo</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Trang tin Di sản Kẹo Dừa Bến Tre. Biên soạn bởi Nguyễn Thị Tường Vy (12A5). All rights reserved.</span>
+        <span>Tư liệu hình ảnh minh họa từ Unsplash; xem ghi chú tại thư viện.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-top" href="#top" aria-label="Về đầu trang">↑</a>
+
+  <script>
+    /* =========================
+       Điều hướng điện thoại
+    ========================== */
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Mở menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    /* =========================
+       Hero slider tự chuyển và có nút chọn
+    ========================== */
+    const slides = [...document.querySelectorAll(".hero-slide")];
+    const dots = [...document.querySelectorAll(".hero-dot")];
+    let activeSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeSlide));
+      dots.forEach((dot, i) => dot.classList.toggle("is-active", i === activeSlide));
+    }
+
+    function startSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => showSlide(activeSlide + 1), 6000);
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startSlider();
+      });
+    });
+    startSlider();
+
+    /* =========================
+       Hiện nội dung khi cuộn trang
+    ========================== */
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+
+    /* Nút về đầu trang chỉ hiện sau khi cuộn */
+    const backTop = document.querySelector(".back-top");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+  </script>
+</body>
+</html>
